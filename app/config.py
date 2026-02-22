@@ -58,7 +58,8 @@ def startup_check(settings: Settings) -> None:
             settings.device = "cpu"
         else:
             gpu_name = torch.cuda.get_device_name(0)
-            vram = torch.cuda.get_device_properties(0).total_mem / 1e9
+            props = torch.cuda.get_device_properties(0)
+            vram = getattr(props, "total_memory", getattr(props, "total_mem", 0)) / 1e9
             logger.info("GPU: %s, VRAM: %.1fGB", gpu_name, vram)
             if vram < 8:
                 logger.warning(
