@@ -1,0 +1,21 @@
+services:
+  miditude:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MIDITUDE_MUSICGEN_MODEL_SIZE=medium
+      - MIDITUDE_MIDI_ENABLED=false
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - model-cache:/root/.cache
+    restart: unless-stopped
+
+volumes:
+  model-cache:
